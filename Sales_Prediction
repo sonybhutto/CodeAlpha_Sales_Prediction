@@ -1,0 +1,153 @@
+{
+ "cells": [
+  {
+   "cell_type": "code",
+   "execution_count": 4,
+   "id": "567eb562-5e65-4dea-9113-409c7c37b90f",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import pandas as pd\n",
+    "import numpy as np\n",
+    "import matplotlib.pyplot as plt\n",
+    "from sklearn.model_selection import train_test_split\n",
+    "from sklearn.linear_model import LinearRegression\n",
+    "from sklearn.metrics import r2_score, mean_absolute_error\n",
+    "\n",
+    "%matplotlib inline"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 5,
+   "id": "1cbd347d-ba07-48f8-a95a-2c813ac6bc98",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Data loaded successfully!\n",
+      "   Unnamed: 0     TV  Radio  Newspaper  Sales\n",
+      "0           1  230.1   37.8       69.2   22.1\n",
+      "1           2   44.5   39.3       45.1   10.4\n",
+      "2           3   17.2   45.9       69.3    9.3\n",
+      "3           4  151.5   41.3       58.5   18.5\n",
+      "4           5  180.8   10.8       58.4   12.9\n"
+     ]
+    }
+   ],
+   "source": [
+    "df = pd.read_csv('Advertising.csv')\n",
+    "print(\"Data loaded successfully!\")\n",
+    "print(df.head())"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 6,
+   "id": "9f717f16-1830-424b-94e2-b9e9d79e50be",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Model trained!\n"
+     ]
+    }
+   ],
+   "source": [
+    "X = df[['TV', 'Radio', 'Newspaper']]\n",
+    "y = df['Sales']\n",
+    "\n",
+    "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n",
+    "\n",
+    "model = LinearRegression()\n",
+    "model.fit(X_train, y_train)\n",
+    "\n",
+    "print(\"Model trained!\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 7,
+   "id": "9b452d73-e44b-4ae3-9cd0-6982f86fff12",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "R² Score: 0.8994\n",
+      "Accuracy: 89.9%\n"
+     ]
+    }
+   ],
+   "source": [
+    "predictions = model.predict(X_test)\n",
+    "r2 = r2_score(y_test, predictions)\n",
+    "\n",
+    "print(f\"R² Score: {r2:.4f}\")\n",
+    "print(f\"Accuracy: {r2*100:.1f}%\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 8,
+   "id": "4f67a56f-a432-4385-a01a-b5c0246c2252",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Feature Impact:\n",
+      "TV: $0.045 per $1 spent\n",
+      "Radio: $0.189 per $1 spent\n",
+      "Newspaper: $0.003 per $1 spent\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(\"Feature Impact:\")\n",
+    "print(f\"TV: ${model.coef_[0]:.3f} per $1 spent\")\n",
+    "print(f\"Radio: ${model.coef_[1]:.3f} per $1 spent\")\n",
+    "print(f\"Newspaper: ${model.coef_[2]:.3f} per $1 spent\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "a6547765-2da6-4276-a712-982bf06a0a5e",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "new_ad = [[200, 40, 30]]\n",
+    "prediction = model.predict(new_ad)\n",
+    "print(f\"Predicted Sales: ${prediction[0]:.2f}\")"
+   ]
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python [conda env:base] *",
+   "language": "python",
+   "name": "conda-base-py"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.13.9"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
